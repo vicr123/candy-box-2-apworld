@@ -17,6 +17,10 @@ jobs:
         name: Checkout Candy Box 2
         with:
           path: 'worlds/candybox2'
+      - name: Install base dependencies
+        run: |
+          sudo apt update
+          sudo apt -y install build-essential p7zip xz-utils wget libglib2.0-0 libcairo2-dev
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
