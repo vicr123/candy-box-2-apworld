@@ -1,8 +1,6 @@
 name: Package Candy Box 2
 on:
   push:
-    branches:
-      - "candy-box-2"
   release:
     types:
       - created
