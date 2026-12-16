@@ -17,14 +17,13 @@ jobs:
         name: Checkout Candy Box 2
         with:
           path: 'worlds/candybox2'
-      - name: Install base dependencies
+      - name: Install AP dependencies
         run: |
           sudo apt update
-          sudo apt -y install build-essential p7zip xz-utils wget libglib2.0-0 libcairo2-dev
+          sudo apt -y install build-essential p7zip xz-utils wget libglib2.0-0 libcairo2-dev jq
       - uses: actions/setup-python@v6
         with:
           python-version: '3.13'
-      - run: sudo apt-get install -y jq
       - run: python ModuleUpdate.py -y
       - run: worlds/candybox2/ci_scripts/update_world_version.sh
       - run: python Launcher.py "Build APWorlds" -- "Candy Box 2"
