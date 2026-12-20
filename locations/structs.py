@@ -41,7 +41,7 @@ class CandyBox2DynamicLocationGenerator(ABC):
     def parent_region(self, index: int) -> "CandyBox2Room":
         pass
 
-    def location_data(self) -> Generator[CandyBox2LocationData]:
+    def location_data(self) -> Generator[CandyBox2LocationData, None, None]:
         for i in range(self.max_index()):
             if self.is_valid(i):
                 yield CandyBox2LocationData(
